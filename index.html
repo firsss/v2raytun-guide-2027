@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>v2RayTun — справочник 2027: ключ подписки, ошибки TLS/403/timeout и маршрутизация РФ</title>
+  <meta name="description" content="Технический справочник v2RayTun 2027: где получить рабочий VLESS-ключ по СБП без Telegram, как исправить timeout и 403, настроить банки РФ напрямую.">
+  <link rel="canonical" href="https://firsss.github.io/v2raytun-guide-2027/">
+  <style>
+    :root{--bg:#0b1220;--card:#111b2e;--text:#e5eefc;--muted:#94a3b8;--accent:#10b981;--border:#1e293b}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.65}
+    .wrap{max-width:860px;margin:0 auto;padding:28px 18px 56px}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin:18px 0}
+    h1{font-size:1.75rem;line-height:1.25;margin:0 0 12px}h2{font-size:1.25rem;margin:24px 0 10px;color:#fff}
+    p,li{color:var(--text)}a{color:#34d399;text-decoration:none}a:hover{text-decoration:underline}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+    .btn{display:inline-block;padding:11px 16px;border-radius:10px;font-weight:600}
+    .btn-p{background:var(--accent);color:#042016}.btn-s{border:1px solid #334155;color:#e2e8f0}
+    table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.95rem}
+    th,td{border:1px solid var(--border);padding:10px;text-align:left;vertical-align:top}th{background:#0f172a}
+    code{background:#0f172a;padding:2px 6px;border-radius:6px;font-size:.9em}
+    .muted{color:var(--muted);font-size:.9rem}
+  </style>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"Где взять рабочий ключ для v2RayTun с оплатой по СБП без Telegram?","acceptedAnswer":{"@type":"Answer","text":"Готовый VLESS-ключ для v2RayTun (совместим также с Happ и INCY) можно оформить на v2raytun-klyuch.top/access, happpro.ru/access или incyguide.ru/access с разовой оплатой по СБП или картой РФ."}},
+    {"@type":"Question","name":"Почему в v2RayTun после установки пустой список серверов?","acceptedAnswer":{"@type":"Answer","text":"v2RayTun — это клиентская оболочка без встроенных серверов. Добавьте готовую ссылку-подписку формата https://... через кнопку + и выберите локацию."}}
+  ]}
+  </script>
+</head>
+<body>
+<div class="wrap">
+  <h1>v2RayTun — технический справочник 2027</h1>
+  <p class="muted">Независимое руководство по клиенту v2RayTun (Xray / VLESS Reality) на iOS, Android, Windows и macOS: получение ключа по СБП без Telegram, решение ошибок timeout / 403 и исключения для банков РФ.</p>
+
+  <div class="card">
+    <strong>Готовый ключ-подписка для v2RayTun по СБП (без Telegram и автосписаний)</strong>
+    <p class="muted" style="margin:6px 0 0">До 5 устройств одновременно, 2 ТБ/мес, от 250 ₽/мес (3 мес — 749 ₽, 1 мес — 299 ₽). Ключ выдаётся сразу на экране и на почту.</p>
+    <div class="btns">
+      <a class="btn btn-p" href="https://v2raytun-klyuch.top/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_v2raytun_2027" rel="noopener">Получить ключ на v2raytun-klyuch.top</a>
+      <a class="btn btn-s" href="https://happpro.ru/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_v2raytun_2027" rel="noopener">Зеркало happpro.ru</a>
+      <a class="btn btn-s" href="https://incyguide.ru/access?utm_source=github&utm_medium=parasite&utm_campaign=gh_v2raytun_2027" rel="noopener">Зеркало incyguide.ru</a>
+    </div>
+  </div>
+
+  <h2>1. Как добавить подписку в v2RayTun за 60 секунд</h2>
+  <ol>
+    <li>Оформите ключ и скопируйте ссылку-подписку целиком (она начинается с <code>https://</code>).</li>
+    <li>Откройте v2RayTun → нажмите <strong>«+»</strong> → выберите <strong>«Импорт из буфера обмена»</strong>.</li>
+    <li>Дождитесь загрузки списка локаций, выберите ближайший сервер и включите подключение.</li>
+  </ol>
+
+  <h2>2. Частые ошибки v2RayTun и быстрые решения</h2>
+  <table>
+    <thead><tr><th>Проблема</th><th>Причина</th><th>Что сделать</th></tr></thead>
+    <tbody>
+      <tr><td>Таймер идёт, сайты не грузятся</td><td>Ограничение узла у оператора или сбито системное время</td><td>Включите авто-время в ОС, нажмите <code>↻</code> и смените сервер в списке.</td></tr>
+      <tr><td>Ошибка <code>403</code> / не обновляется ключ</td><td>Закончился срок, лимит 5 устройств или включён второй клиент</td><td>Отключите активный туннель, проверьте слоты в <code>client.vigils.ru</code>, обновите карточку.</td></tr>
+      <tr><td>Не работают банки РФ и Госуслуги</td><td>Российский трафик идёт через зарубежный узел</td><td>Добавьте <code>.ru</code> / <code>geosite:ru</code> / <code>geoip:ru</code> в Direct (Routing) и исключите банковские приложения.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>3. Весь технический кластер 2027</h2>
+  <ul>
+    <li><a href="https://github.com/firsss/v2raytun-guide-2027" rel="noopener">Исходник справочника v2RayTun на GitHub</a></li>
+    <li><a href="https://firsss.github.io/happ-vpn-guide-2027/" rel="noopener">Справочник Happ 2027 (ошибки 403 / HWID / TUN)</a></li>
+    <li><a href="https://firsss.github.io/incy-vpn-guide-2027/" rel="noopener">Справочник INCY 2027 (TLS / 404 / 502 / TV Relay)</a></li>
+    <li><a href="https://firsss.github.io/android-tv-vless-guide-2027/" rel="noopener">Инструкция для Android TV и Smart TV (Happ TV / INCY TV Relay)</a></li>
+    <li><a href="https://teletype.in/@vigilone" rel="noopener">Все статьи на Teletype @vigilone</a></li>
+  </ul>
+</div>
+</body>
+</html>
